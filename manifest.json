@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Charlie导航",
+  "version": "1.0.0",
+  "description": "A beautiful navigation extension with multiple themes and import/export features",
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
+

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charlie导航</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <span class="logo-icon">🚀</span>
+            <span class="logo-text">Charlie导航</span>
+        </div>
+        <div class="header-right">
+            <button class="header-btn" id="exportBtn" title="导出数据">
+                <span>📤</span>
+            </button>
+            <button class="header-btn" id="importBtn" title="导入数据">
+                <span>📥</span>
+            </button>
+            <button class="header-btn" id="themeBtn" title="切换主题">
+                <span>🎨</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Theme Selector Modal -->
+    <div class="theme-modal" id="themeModal">
+        <div class="theme-modal-content">
+            <div class="theme-modal-header">
+                <h3>选择主题</h3>
+                <button class="close-btn" id="closeThemeModal">&times;</button>
+            </div>
+            <div class="theme-grid">
+                <div class="theme-card" data-theme="neon">
+                    <div class="theme-preview neon-preview"></div>
+                    <span>霓虹风格</span>
+                </div>
+                <div class="theme-card" data-theme="ocean">
+                    <div class="theme-preview ocean-preview"></div>
+                    <span>海洋蓝调</span>
+                </div>
+                <div class="theme-card" data-theme="forest">
+                    <div class="theme-preview forest-preview"></div>
+                    <span>森林绿意</span>
+                </div>
+                <div class="theme-card" data-theme="sunset">
+                    <div class="theme-preview sunset-preview"></div>
+                    <span>日落橙黄</span>
+                </div>
+                <div class="theme-card" data-theme="purple">
+                    <div class="theme-preview purple-preview"></div>
+                    <span>优雅紫色</span>
+                </div>
+                <div class="theme-card" data-theme="gray">
+                    <div class="theme-preview gray-preview"></div>
+                    <span>经典灰调</span>
+                </div>
+                <div class="theme-card" data-theme="dark">
+                    <div class="theme-preview dark-preview"></div>
+                    <span>暗黑模式</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Clock Section -->
+    <div class="clock-section">
+        <div class="clock" id="clock">00:00:00</div>
+        <div class="date" id="date">加载中...</div>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="category-tabs">
+        <button class="category-tab active" data-category="all">全部</button>
+        <button class="category-tab" data-category="工具">工具</button>
+        <button class="category-tab" data-category="娱乐">娱乐</button>
+        <button class="category-tab" data-category="学习">学习</button>
+        <button class="category-tab" data-category="购物">购物</button>
+        <button class="add-category-btn" id="addCategoryBtn" title="添加分类">+</button>
+    </div>
+
+    <!-- Websites Grid -->
+    <div class="websites-container">
+        <div class="websites-grid" id="websitesGrid">
+            <!-- Website cards will be dynamically added here -->
+        </div>
+        <button class="add-website-btn" id="addWebsiteBtn">
+            <span class="add-icon">+</span>
+            <span>添加网站</span>
+        </button>
+    </div>
+
+    <!-- Add/Edit Website Modal -->
+    <div class="modal" id="websiteModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">添加网站</h3>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <form id="websiteForm">
+                <div class="form-group">
+                    <label for="websiteUrl">网站网址 *</label>
+                    <input type="url" id="websiteUrl" placeholder="https://example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="websiteName">网站名称 *</label>
+                    <input type="text" id="websiteName" placeholder="网站名称" required>
+                </div>
+                <div class="form-group">
+                    <label for="websiteCategory">分类 *</label>
+                    <select id="websiteCategory" required>
+                        <option value="">选择分类</option>
+                        <option value="工具">工具</option>
+                        <option value="娱乐">娱乐</option>
+                        <option value="学习">学习</option>
+                        <option value="购物">购物</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="websiteIcon">图标 (可选)</label>
+                    <input type="text" id="websiteIcon" placeholder="🌐 或 emoji">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" id="cancelBtn">取消</button>
+                    <button type="submit" class="btn-submit">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal" id="deleteModal">
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+                <h3>确认删除</h3>
+                <button class="close-btn" id="closeDeleteModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>确定要删除网站 <strong id="deleteWebsiteName"></strong> 吗？</p>
+                <p class="warning-text">此操作不可撤销。</p>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn-cancel" id="cancelDeleteBtn">取消</button>
+                <button type="button" class="btn-delete" id="confirmDeleteBtn">确认删除</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Import Modal -->
+    <div class="modal" id="importModal">
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+                <h3>导入数据</h3>
+                <button class="close-btn" id="closeImportModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>选择要导入的 JSON 文件：</p>
+                <input type="file" id="importFileInput" accept=".json" style="margin: 20px 0;">
+                <p class="warning-text">导入将覆盖当前所有数据，请谨慎操作！</p>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn-cancel" id="cancelImportBtn">取消</button>
+                <button type="button" class="btn-submit" id="confirmImportBtn">确认导入</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden file input for import -->
+    <input type="file" id="hiddenFileInput" accept=".json" style="display: none;">
+
+    <script src="script.js"></script>
+</body>
+</html>

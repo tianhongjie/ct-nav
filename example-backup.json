@@ -1,0 +1,78 @@
+{
+  "websites": [
+    {
+      "id": 1,
+      "name": "Google",
+      "url": "https://www.google.com",
+      "category": "工具",
+      "icon": "🔍",
+      "order": 1
+    },
+    {
+      "id": 2,
+      "name": "GitHub",
+      "url": "https://github.com",
+      "category": "工具",
+      "icon": "💻",
+      "order": 2
+    },
+    {
+      "id": 3,
+      "name": "YouTube",
+      "url": "https://www.youtube.com",
+      "category": "娱乐",
+      "icon": "📺",
+      "order": 3
+    },
+    {
+      "id": 4,
+      "name": "Wikipedia",
+      "url": "https://www.wikipedia.org",
+      "category": "学习",
+      "icon": "📚",
+      "order": 4
+    },
+    {
+      "id": 5,
+      "name": "Amazon",
+      "url": "https://www.amazon.com",
+      "category": "购物",
+      "icon": "🛒",
+      "order": 5
+    },
+    {
+      "id": 6,
+      "name": "Twitter",
+      "url": "https://twitter.com",
+      "category": "娱乐",
+      "icon": "🐦",
+      "order": 6
+    },
+    {
+      "id": 7,
+      "name": "Stack Overflow",
+      "url": "https://stackoverflow.com",
+      "category": "学习",
+      "icon": "💡",
+      "order": 7
+    },
+    {
+      "id": 8,
+      "name": "Netflix",
+      "url": "https://www.netflix.com",
+      "category": "娱乐",
+      "icon": "🎬",
+      "order": 8
+    }
+  ],
+  "categories": [
+    "工具",
+    "娱乐",
+    "学习",
+    "购物"
+  ],
+  "theme": "neon",
+  "exportDate": "2025-11-07T00:00:00.000Z",
+  "version": "1.0.0"
+}
+
